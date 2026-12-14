@@ -1,0 +1,9 @@
+﻿using BibliotecaApi.Domain.Entities;
+
+namespace BibliotecaApi.Infrastructure.Interfaces.Repositorios
+{
+    public interface IUsuarioRepository
+    {
+        Task<int> Cadastrar(UsuarioEntity usuario);
+    }
+}

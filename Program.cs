@@ -1,0 +1,31 @@
+using BibliotecaApi.Infrastructure.Swagger;
+using MinimalApplication.Infrastructure.IOC;
+// Ensure the SQLitePCLRaw.bundle_green package is installed in your project.
+
+var builder = WebApplication.CreateBuilder(args);
+// Initialize SQLitePCL Batteries using the correct bundle.
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwagger();
+builder.Services.AddUseCases();
+builder.Services.AddRepositories();
+builder.Services.AddDataBase(builder.Configuration);
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Biblioteca API v1"));
+}
+
+app.UseMiddleware<GlobalExceptionHandler>();
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
