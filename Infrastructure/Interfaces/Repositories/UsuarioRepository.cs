@@ -21,4 +21,10 @@ public class UsuarioRepository(IDbConnection connection) : IUsuarioRepository
         var result = await connection.QueryFirstAsync<int>(sql, parameters);
         return result;
     }
+
+    public async Task<bool> Existe(string cpf)
+    {
+        const string sql = "SELECT 1 FROM Usuarios WHERE cpf = @cpf";
+        return await connection.QueryFirstOrDefaultAsync<int>(sql, new { cpf }) > 0;
+    }
 }

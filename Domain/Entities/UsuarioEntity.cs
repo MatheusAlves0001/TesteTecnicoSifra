@@ -19,7 +19,7 @@ public class UsuarioEntity
             throw new Exception("CPF deve conter 11 dígitos.");
 
         Nome = nome.Trim();
+        Email = email?.Trim()!;
         CPF = cpf.Trim();
-        Email = email?.Trim();
     }
 }
