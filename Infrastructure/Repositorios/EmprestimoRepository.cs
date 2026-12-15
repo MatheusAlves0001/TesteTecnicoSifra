@@ -82,8 +82,10 @@ public class EmprestimoRepository(IDbConnection connection) : IEmprestimoReposit
                     FROM 
                         Emprestimos 
                     WHERE 
-                        id_usuario = @idUsuario AND DATE(data_prevista_devolucao) < @dataAtual";
-        var count = await connection.ExecuteScalarAsync<int>(sql, new { idUsuario, dataAtual = DateTime.Now.Date });
+                        id_usuario = @idUsuario AND 
+                        DATE(data_prevista_devolucao) < @dataAtual AND
+                        data_devolucao IS NULL";
+        var count = await connection.ExecuteScalarAsync<int>(sql, new { idUsuario, dataAtual = $"{DateTime.Now:yyyy-MM-dd}" });
         return count > 0;
     }
 }
