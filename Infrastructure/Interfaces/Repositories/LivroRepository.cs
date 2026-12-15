@@ -36,4 +36,12 @@ public class LivroRepository(IDbConnection connection) : ILivroRepository
         var disponivel = await connection.QueryFirstOrDefaultAsync<bool?>(sql, new { id = idLivro });
         return disponivel ?? false;
     }
+
+    public async Task<IEnumerable<LivroEntity>> BuscarTodos()
+    {
+        const string sql = "SELECT * FROM Livros";
+        var livros = await connection.QueryAsync<LivroEntity>(sql);
+
+        return livros;
+    }
 }

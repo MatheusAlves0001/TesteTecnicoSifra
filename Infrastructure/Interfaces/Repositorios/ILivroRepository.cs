@@ -8,5 +8,6 @@ namespace BibliotecaApi.Infrastructure.Interfaces.Repositorios
         Task MarcarComoIndisponivel(int idLivro);
         Task MarcarComoDisponivel(int idLivro);
         Task<bool> LivroDisponivel(int idLivro);
+        Task<IEnumerable<LivroEntity>> BuscarTodos();
     }
 }
