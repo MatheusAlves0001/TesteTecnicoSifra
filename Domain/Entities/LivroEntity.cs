@@ -1,4 +1,7 @@
-﻿namespace BibliotecaApi.Domain.Entities;
+﻿using BibliotecaApi.Infrastructure.Exceptions;
+using System.Net;
+
+namespace BibliotecaApi.Domain.Entities;
 
 public sealed class LivroEntity
 {
@@ -9,13 +12,13 @@ public sealed class LivroEntity
 
     public LivroEntity()
     {
-        
+
     }
     public LivroEntity(int? id, string titulo, string autor, string isbn)
     {
         if (id != null)
         {
-            if(string.IsNullOrEmpty(id.ToString()))
+            if (string.IsNullOrEmpty(id.ToString()))
                 throw new ArgumentException("Id não pode ser vazio.");
             if (id <= 0)
                 throw new ArgumentException("Id deve ser maior que zero.");
@@ -29,10 +32,10 @@ public sealed class LivroEntity
         ISBN = isbn;
     }
 
-    public void Cadastrar( string titulo, string autor, string isbn)
+    public void Cadastrar(string titulo, string autor, string isbn)
     {
-        
-        ValidarDados(titulo, autor, isbn); 
+
+        ValidarDados(titulo, autor, isbn);
 
         Titulo = titulo;
         Autor = autor;
@@ -42,12 +45,14 @@ public sealed class LivroEntity
     private void ValidarDados(string titulo, string autor, string isbn)
     {
         if (string.IsNullOrWhiteSpace(titulo))
-            throw new ArgumentException("Título não pode ser vazio.");
+            throw new GlobalException(HttpStatusCode.BadRequest, "Título não pode ser vazio.");
         if (string.IsNullOrWhiteSpace(autor))
-            throw new ArgumentException("Autor não pode ser vazio.");
+            throw new GlobalException(HttpStatusCode.BadRequest, "Autor não pode ser vazio.");
         if (string.IsNullOrWhiteSpace(isbn))
-            throw new ArgumentException("ISBN não pode ser vazio.");
-        if(isbn.Any(c => !char.IsDigit(c)))
-            throw new ArgumentException("ISBN deve conter apenas números.");
+            throw new GlobalException(HttpStatusCode.BadRequest, "ISBN não pode ser vazio.");
+        if (isbn.Any(c => !char.IsDigit(c)))
+            throw new GlobalException(HttpStatusCode.BadRequest, "ISBN deve conter apenas números.");
+        if (isbn.Length != 13)
+            throw new GlobalException(HttpStatusCode.BadRequest, "ISBN deve conter exatamente 13 dígitos.");
     }
 }

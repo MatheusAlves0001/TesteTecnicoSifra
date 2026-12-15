@@ -1,4 +1,7 @@
-﻿namespace BibliotecaApi.Domain.Entities;
+﻿using System.Net;
+using BibliotecaApi.Infrastructure.Exceptions;
+
+namespace BibliotecaApi.Domain.Entities;
 
 public class EmprestimoEntity
 {
@@ -28,7 +31,7 @@ public class EmprestimoEntity
         DataEmprestimo = DateTime.Now;
         DataPrevistaDevolucao = dataPrevista;
         DataDevolucao = null;
-        Valor = 5.00m; 
+        Valor = 5.00m;
     }
 
     public void RegistrarDevolucao()
@@ -41,11 +44,14 @@ public class EmprestimoEntity
     private decimal CalcularMulta()
     {
         if (DataDevolucao == null)
-            throw new Exception("Empréstimo ainda não devolvido.");
-        
+            throw new GlobalException(HttpStatusCode.BadRequest, "Empréstimo ainda não devolvido.");
+
+        if(DataPrevistaDevolucao >= DataDevolucao.Value)
+            return 0.00m;
+
         TimeSpan atraso = DataDevolucao.Value - DataPrevistaDevolucao;
         decimal valorMulta = (decimal)atraso.Days * 2.00m; // Exemplo: R$2,00 por dia de atraso
         return valorMulta;
-        
+
     }
 }

@@ -2,6 +2,7 @@
 using System.Data;
 using BibliotecaApi.Domain.Entities;
 using BibliotecaApi.Infrastructure.Interfaces.Repositorios;
+using System.Reflection.Metadata.Ecma335;
 
 namespace BibliotecaApi.Infrastructure.Interfaces.Repositories;
 
@@ -60,7 +61,17 @@ public class EmprestimoRepository(IDbConnection connection) : IEmprestimoReposit
 
     public async Task<EmprestimoEntity?> ObterPorIdAsync(int id)
     {
-        var sql = "SELECT id, id_usuario idUsuario, id_livro idLivro, data_emprestimo dataEmpretimo, data_prevista_devolucao dataPrevistaDevolucao, data_devolucao dataDevolucao FROM Emprestimos WHERE id = @id";
+        var sql = @"SELECT 
+                            id, 
+                            id_usuario idUsuario, 
+                            id_livro idLivro, 
+                            data_emprestimo dataEmpretimo, 
+                            data_prevista_devolucao dataPrevistaDevolucao, 
+                            data_devolucao dataDevolucao 
+                    FROM 
+                        Emprestimos 
+                    WHERE 
+                        id = @id";
         return await connection.QueryFirstOrDefaultAsync<EmprestimoEntity>(sql, new { id });
     }
 }

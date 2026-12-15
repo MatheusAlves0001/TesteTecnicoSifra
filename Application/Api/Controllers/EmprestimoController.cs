@@ -12,21 +12,21 @@ public class EmprestimoController(ICadastroEmprestimoUC cadastrarEmprestimoUC, I
 {
     [HttpPost]
     [SwaggerOperation(Summary = "Registra um novo empréstimo de livro")]
-    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ApiResponse<int>))]
+    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GlobalResponse))]
     [SwaggerResponse(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Cadastrar([FromBody] CadastrarEmprestimoInputDTO input)
     {
         int idEmprestimo = await cadastrarEmprestimoUC.Execute(input);
-        return Ok(ApiResponse<int>.Ok(idEmprestimo));
+        return Ok(new GlobalResponse(true, "Empréstimo cadastrado com sucesso.", idEmprestimo));
     }
 
     [HttpPost]
     [SwaggerOperation(Summary = "Registra a devolução de um empréstimo de livro")]
-    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ApiResponse<string>))]
+    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GlobalResponse))]
     [SwaggerResponse(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Devolver([FromBody] DevolverEmprestimoInputDTO input)
     {
         string resultado = await devolverEmprestimoUC.Execute(input);
-        return Ok(ApiResponse<string>.Ok(resultado));
+        return Ok(new GlobalResponse(true, "Livro devolvido com sucesso.", resultado));
     }
 }

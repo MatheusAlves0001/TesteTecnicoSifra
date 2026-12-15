@@ -30,4 +30,10 @@ public class LivroRepository(IDbConnection connection) : ILivroRepository
         await connection.ExecuteAsync(sql, new { id = idLivro });
     }
 
+    public async Task<bool> LivroDisponivel(int idLivro)
+    {
+        const string sql = "SELECT disponivel FROM Livros WHERE id = @id";
+        var disponivel = await connection.QueryFirstOrDefaultAsync<bool?>(sql, new { id = idLivro });
+        return disponivel ?? false;
+    }
 }

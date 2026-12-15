@@ -7,5 +7,6 @@ namespace BibliotecaApi.Infrastructure.Interfaces.Repositorios
         Task<int> Cadastrar(LivroEntity livro);
         Task MarcarComoIndisponivel(int idLivro);
         Task MarcarComoDisponivel(int idLivro);
+        Task<bool> LivroDisponivel(int idLivro);
     }
 }
