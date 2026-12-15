@@ -49,7 +49,7 @@ public class EmprestimoEntity
         if (DataDevolucao.Value <= DataPrevistaDevolucao)
             return 0.00m;
 
-        TimeSpan atraso = DataDevolucao.Value.AddDays(15) - DataPrevistaDevolucao;
+        var atraso = DataDevolucao.Value - DataPrevistaDevolucao;
         
         if (atraso.Days <= 3)
             return atraso.Days * 2.00m;
