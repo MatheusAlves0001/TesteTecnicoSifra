@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Swashbuckle.AspNetCore.Annotations;
 using BibliotecaApi.Application.Api.Responses;
 using BibliotecaApi.Application.UseCases.Livro.DTO;
@@ -15,6 +16,7 @@ public class LivroController(ICadastrarLivroUC cadastrarLivroUC, IBuscarTodosLiv
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(GlobalResponse))]
     [SwaggerResponse(StatusCodes.Status400BadRequest)]
     [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+    [Authorize(Policy = "user")]
     public async Task<IActionResult> Cadastrar(CadastrarLivroInputDTO input)
     {
             int newId = await cadastrarLivroUC.Execute(input);

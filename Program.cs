@@ -1,4 +1,5 @@
 using BibliotecaApi.Infrastructure.Exceptions;
+using BibliotecaApi.Infrastructure.Security;
 using BibliotecaApi.Infrastructure.Swagger;
 using MinimalApplication.Infrastructure.IOC;
 // Ensure the SQLitePCLRaw.bundle_green package is installed in your project.
@@ -15,6 +16,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwagger();
 builder.Services.AddUseCases();
 builder.Services.AddRepositories();
+builder.Services.AddSecurityConfiguration();
 builder.Services.AddDataBase(builder.Configuration);
 
 var app = builder.Build();

@@ -3,7 +3,7 @@ using System.Data;
 using BibliotecaApi.Domain.Entities;
 using BibliotecaApi.Infrastructure.Interfaces.Repositorios;
 
-namespace BibliotecaApi.Infrastructure.Interfaces.Repositories;
+namespace BibliotecaApi.Infrastructure.Repositorios;
 
 public class EmprestimoRepository(IDbConnection connection) : IEmprestimoRepository
 {

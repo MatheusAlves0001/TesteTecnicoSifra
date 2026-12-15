@@ -15,7 +15,7 @@ public class CadastrarUsuarioUC(IUsuarioRepository usuarioRepository) : ICadastr
             throw new GlobalException(HttpStatusCode.BadRequest, "Usuário com este CPF já está cadastrado.");
 
         var usuario = new UsuarioEntity();
-        usuario.Cadastrar(input.Nome, input.CPF, input.Email);
+        usuario.Cadastrar(input.Nome, input.CPF, input.Email, input.Senha);
 
         int idNovoUsuario = await usuarioRepository.Cadastrar(usuario);
         return idNovoUsuario;

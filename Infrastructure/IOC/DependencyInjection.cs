@@ -1,23 +1,19 @@
 ﻿using System.Data;
 using Microsoft.Data.Sqlite;
 using BibliotecaApi.Application.UseCases.Livro;
+using BibliotecaApi.Infrastructure.Repositorios;
 using BibliotecaApi.Application.UseCases.Usuario;
 using BibliotecaApi.Application.UseCases.Emprestimo;
 using BibliotecaApi.Infrastructure.Interfaces.UsesCases;
-using BibliotecaApi.Infrastructure.Interfaces.Repositories;
 using BibliotecaApi.Infrastructure.Interfaces.Repositorios;
 
 namespace MinimalApplication.Infrastructure.IOC;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
-    {
-        return services;
-    }
-
     public static void AddUseCases(this IServiceCollection services)
     {
+        services.AddScoped<IAutenticarUC, AutenticarUC>();
         services.AddScoped<ICadastrarLivroUC, CadastrarLivroUC>();
         services.AddScoped<ICadastrarUsuarioUC, CadastrarUsuarioUC>();
         services.AddScoped<ICadastroEmprestimoUC, CadastrarEmprestimoUC>();

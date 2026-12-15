@@ -6,5 +6,6 @@ namespace BibliotecaApi.Infrastructure.Interfaces.Repositorios
     {
         Task<int> Cadastrar(UsuarioEntity usuario);
         Task<bool> Existe(string cpf);
+        Task<bool> BuscarUsuarioCpfSenha(string cpf, string senha);
     }
 }
