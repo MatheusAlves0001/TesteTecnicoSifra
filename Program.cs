@@ -1,3 +1,4 @@
+using BibliotecaApi.Infrastructure.Exceptions;
 using BibliotecaApi.Infrastructure.Swagger;
 using MinimalApplication.Infrastructure.IOC;
 // Ensure the SQLitePCLRaw.bundle_green package is installed in your project.

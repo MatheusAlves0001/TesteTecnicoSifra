@@ -2,7 +2,6 @@
 using System.Data;
 using BibliotecaApi.Domain.Entities;
 using BibliotecaApi.Infrastructure.Interfaces.Repositorios;
-using System.Reflection.Metadata.Ecma335;
 
 namespace BibliotecaApi.Infrastructure.Interfaces.Repositories;
 
@@ -73,5 +72,17 @@ public class EmprestimoRepository(IDbConnection connection) : IEmprestimoReposit
                     WHERE 
                         id = @id";
         return await connection.QueryFirstOrDefaultAsync<EmprestimoEntity>(sql, new { id });
+    }
+
+    public async Task<bool> UsuarioPossuiPendencias(int idUsuario)
+    {
+        var sql = @"SELECT 
+                         COUNT(*) 
+                    FROM 
+                        Emprestimos 
+                    WHERE 
+                        id_usuario = @idUsuario AND data_devolucao IS NULL";
+        var count = await connection.ExecuteScalarAsync<int>(sql, new { idUsuario });
+        return count > 0;
     }
 }

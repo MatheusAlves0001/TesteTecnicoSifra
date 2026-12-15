@@ -7,5 +7,6 @@ namespace BibliotecaApi.Infrastructure.Interfaces.Repositorios
         Task<int> Cadastrar(EmprestimoEntity emprestimo);
         Task<bool> Atualizar(EmprestimoEntity emprestimo);
         Task<EmprestimoEntity?> ObterPorIdAsync(int id);
+        Task<bool> UsuarioPossuiPendencias(int idUsuario);
     }
 }

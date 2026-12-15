@@ -1,12 +1,11 @@
 ﻿using System.Data;
 using Microsoft.Data.Sqlite;
-using Microsoft.OpenApi.Models;
+using BibliotecaApi.Application.UseCases.Livro;
+using BibliotecaApi.Application.UseCases.Usuario;
+using BibliotecaApi.Application.UseCases.Emprestimo;
 using BibliotecaApi.Infrastructure.Interfaces.UsesCases;
 using BibliotecaApi.Infrastructure.Interfaces.Repositories;
 using BibliotecaApi.Infrastructure.Interfaces.Repositorios;
-using BibliotecaApi.Application.UseCases.Emprestimo;
-using BibliotecaApi.Application.UseCases.Livro;
-using BibliotecaApi.Application.UseCases.Usuario;
 
 namespace MinimalApplication.Infrastructure.IOC;
 
