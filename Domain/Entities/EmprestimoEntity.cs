@@ -46,12 +46,20 @@ public class EmprestimoEntity
         if (DataDevolucao == null)
             throw new GlobalException(HttpStatusCode.BadRequest, "Empréstimo ainda não devolvido.");
 
-        if(DataPrevistaDevolucao >= DataDevolucao.Value)
+        if (DataDevolucao.Value <= DataPrevistaDevolucao)
             return 0.00m;
 
         TimeSpan atraso = DataDevolucao.Value - DataPrevistaDevolucao;
-        decimal valorMulta = (decimal)atraso.Days * 2.00m; // Exemplo: R$2,00 por dia de atraso
-        return valorMulta;
+
+        if (atraso.Days <= 3)
+            return atraso.Days * 2.00m;
+            
+        var valorTotalMulta = (3 * 2.00m) + ((decimal)atraso.Days  - 3) * 3.50m;
+
+        if (valorTotalMulta > 50)
+            valorTotalMulta = 50;
+
+        return valorTotalMulta;
 
     }
 }
