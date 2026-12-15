@@ -27,8 +27,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Biblioteca API v1"));
 }
 
-app.UseMiddleware<GlobalExceptionHandler>();
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
+app.UseMiddleware<GlobalExceptionHandler>();
+
 app.Run();

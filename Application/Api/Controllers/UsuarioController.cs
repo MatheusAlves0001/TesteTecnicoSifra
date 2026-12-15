@@ -3,6 +3,7 @@ using Swashbuckle.AspNetCore.Annotations;
 using BibliotecaApi.Application.Api.Responses;
 using BibliotecaApi.Infrastructure.Interfaces.UsesCases;
 using BibliotecaApi.Application.UseCases.Usuario.DTO;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BibliotecaApi.Application.Api.Controllers;
 
@@ -10,6 +11,7 @@ namespace BibliotecaApi.Application.Api.Controllers;
 [Route("[controller]/[action]")]
 public class UsuarioController(ICadastrarUsuarioUC cadastrarUsuarioUC) : Controller
 {
+    [AllowAnonymous]
     [HttpPost]
     [SwaggerOperation(Summary = "Cadastra um novo usuário retornando o seu respectivo Id")]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GlobalResponse))]

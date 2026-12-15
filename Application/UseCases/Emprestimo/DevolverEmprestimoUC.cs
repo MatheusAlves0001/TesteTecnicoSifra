@@ -23,8 +23,6 @@ public class DevolverEmprestimoUC(IEmprestimoRepository emprestimoRepository,
 
         await emprestimoRepository.Atualizar(emprestimo);
 
-        int idEmprestimo = await emprestimoRepository.Cadastrar(emprestimo);
-
         await livroRepository.MarcarComoDisponivel(emprestimo.IdLivro);
 
         return $"Empréstimo devolvido com sucesso. Multa: R${emprestimo.Multa:F2}, Total a pagar: R${emprestimo.Total:F2}";

@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<ICadastrarUsuarioUC, CadastrarUsuarioUC>();
         services.AddScoped<ICadastroEmprestimoUC, CadastrarEmprestimoUC>();
         services.AddScoped<IDevolverEmprestimoUC, DevolverEmprestimoUC>();
+        services.AddScoped<IBuscarTodosLivrosUC, BuscarTodosLivrosUC>();
     }
     public static void AddRepositories(this IServiceCollection services)
     {

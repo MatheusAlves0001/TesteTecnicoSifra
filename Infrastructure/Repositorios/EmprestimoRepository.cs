@@ -66,7 +66,8 @@ public class EmprestimoRepository(IDbConnection connection) : IEmprestimoReposit
                             id_livro idLivro, 
                             data_emprestimo dataEmpretimo, 
                             data_prevista_devolucao dataPrevistaDevolucao, 
-                            data_devolucao dataDevolucao 
+                            data_devolucao dataDevolucao,
+                            valor
                     FROM 
                         Emprestimos 
                     WHERE 

@@ -24,10 +24,12 @@ namespace BibliotecaApi.Infrastructure.Security
                      ValidateIssuer = false,
                      ValidateAudience = false,
                      ValidateIssuerSigningKey = true,
-                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("my_secret_key_123")) // NOTA: Em produção ou em um projeto real, a chave secreta seria armazenada em uma variável de ambiente ou em outro recipiente seguro.
+                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("A2A45DD9-F463-4C5C-97F3-001CFDDF2B57")) // NOTA: Em produção ou em um projeto real, a chave secreta seria armazenada em uma variável de ambiente ou em outro recipiente seguro.
                  };
-             });
+             })
+             ;
         }
+
         private static void AddAuthorizationConfiguration(this IServiceCollection services)
         {
             services.AddAuthorizationBuilder()
@@ -50,7 +52,6 @@ namespace BibliotecaApi.Infrastructure.Security
         {
             services.AddAuthenticationConfiguration();
             services.AddAuthorizationConfiguration();
-            services.AddControllerSecurityConfiguration();
         }
     }
 }
